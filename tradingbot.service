@@ -1,0 +1,44 @@
+[Unit]
+Description=CoinEx Trading Bot
+Documentation=
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+# ── Change these two lines to match your server ──────────────────────────────
+User=root
+WorkingDirectory=/srv/tradingbot
+# ─────────────────────────────────────────────────────────────────────────────
+
+# If using a virtualenv, replace python3 with the full venv path:
+#   ExecStart=/home/YOUR_LINUX_USER/tradingbot/.venv/bin/python3 bot.py
+ExecStart=/usr/bin/python3 bot.py
+
+# .env file in WorkingDirectory is loaded automatically by python-dotenv
+# Alternatively, hard-code secrets here with Environment= lines:
+#   Environment="COINEX_API_KEY=xxx"
+#   Environment="COINEX_API_SECRET=xxx"
+#   Environment="TELEGRAM_TOKEN=xxx"
+#   Environment="TELEGRAM_CHAT_ID=xxx"
+
+# Restart behaviour — wait 30 s before retry so we don't hammer the API
+Restart=on-failure
+RestartSec=30
+
+# Stop thrashing: if it crashes 5 times in 10 minutes, give up
+StartLimitIntervalSec=600
+StartLimitBurst=5
+
+# Logging — view with: journalctl -u tradingbot -f
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=tradingbot
+
+# Graceful shutdown: give the bot 15 s to close positions cleanly before kill
+KillSignal=SIGTERM
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
