@@ -353,3 +353,11 @@ bc1qq6g8gfdp87d2r8zlgq3h98yuqtt3p7g6cp98cm
 ```
 0x298Db7e278B1c1A96B9659B1fDc5d955657EdFA0
 ```
+
+---
+
+## Status
+
+Sadly, CoinEx has stopped servicing Iranian users. As a result, active development on this project has been paused.
+
+Future development will either stop here or resume targeting another exchange that works with Iranian users. If that happens, this repository will be updated accordingly.
